@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.Grace_Cornelia'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'com.google.guava:guava:29.0-jre'
+    testImplementation 'junit:junit:4.13'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('greetingTask') {
+    description = 'Prints a greeting message'
+    group = 'custom'
+
+    doLast {
+        String Grace_Cornelia = project.hasProperty('Grace_Cornelia') ? project.property('Grace_Cornelia') : 'Grace_Cornelia'
+        println "Hello, $Grace_Cornelia! Welcome to Gradle World!"
+    }
+}
+
